@@ -1,0 +1,14 @@
+services:
+  docs:
+    build: .
+    image: objc-docs
+    container_name: objc-docs
+    restart: unless-stopped
+    read_only: true
+    networks:
+      - forgejo
+
+networks:
+  forgejo:
+    external: true
+    name: forgejo_default

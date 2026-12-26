@@ -1,0 +1,22 @@
+{
+  "name": "objc-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "mcp": "node mcp/server.mjs",
+    "docker": "nuxt generate && docker compose up -d --build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@nuxt/content": "^3.17.0",
+    "github-slugger": "^2.0.0",
+    "minisearch": "^7.2.0",
+    "nuxt": "^4.7.1",
+    "zod": "^4.6.7"
+  }
+}
