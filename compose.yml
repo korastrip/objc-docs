@@ -5,6 +5,8 @@ services:
     container_name: objc-docs
     restart: unless-stopped
     read_only: true
+    ports:
+      - "3010:3000"
     networks:
       - forgejo
 
