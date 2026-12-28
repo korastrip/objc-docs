@@ -4,7 +4,7 @@ useSeoMeta({ title: 'Serveur MCP', description: 'Brancher la doc Objective-C sur
 const tools = [
   { name: 'search_docs', args: 'query, limit?, section?', desc: 'Recherche floue dans toute la doc (tolère les fautes, les accents oubliés, les synonymes français). Renvoie les sections les plus proches avec leur chemin.' },
   { name: 'read_page', args: 'path', desc: 'Renvoie une page entière en Markdown (signatures, paramètres, retours, exemples). Accepte « /foundation/nsstring », « nsstring » ou une URL.' },
-  { name: 'list_pages', args: 'section?', desc: 'Liste les pages, par section : langage, foundation, appkit, uikit, c.' },
+  { name: 'list_pages', args: 'section?', desc: 'Liste les pages, par section : langage, foundation, appkit, iobluetooth, uikit, c.' },
 ]
 
 const claudeCode = 'claude mcp add objc-docs -- node ~/IdeaProjects/objc-docs/mcp/server.mjs'

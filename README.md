@@ -15,9 +15,10 @@ pnpm generate     # site statique dans .output/public
 | `content/1.langage` | Bases, classes, protocols, blocks… |
 | `content/2.foundation` | NSString, NSArray, NSLog, fichiers… |
 | `content/3.appkit` | Apps macOS |
-| `content/4.uikit` | Apps iOS |
-| `content/5.c` | Bibliothèques C (sqlite3) |
-| `content/6.langage-c` | Langage C (fopen) |
+| `content/4.iobluetooth` | Bluetooth classique sur Mac |
+| `content/5.uikit` | Apps iOS |
+| `content/6.c` | Bibliothèques C (sqlite3) |
+| `content/7.langage-c` | Langage C (fopen) |
 
 Le préfixe numérique (`03.nsstring.md`) fixe l'ordre dans la sidebar et disparaît de l'URL (`/foundation/nsstring`).
 
