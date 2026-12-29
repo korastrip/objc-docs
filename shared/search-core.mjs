@@ -7,6 +7,7 @@ export const SECTIONS = {
   appkit: 'AppKit',
   uikit: 'UIKit',
   c: 'Bibliothèques C',
+  outils: 'Outils',
 }
 
 const STOP_WORDS = new Set([

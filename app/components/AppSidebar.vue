@@ -10,8 +10,10 @@ const topLinks = [
   { to: '/mcp', label: 'MCP' },
 ]
 
+const sections = [...DOC_SECTIONS].sort((a, b) => Number(b.key === 'outils') - Number(a.key === 'outils'))
+
 const chapters = computed(() =>
-  DOC_SECTIONS.map((section) => ({
+  sections.map((section) => ({
     section,
     items: navigation.value?.find((n) => n.path === section.path)?.children ?? [],
   })),
