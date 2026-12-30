@@ -3,7 +3,6 @@ const id = useId()
 const width = ref<number | string>(120)
 const height = ref<number | string>(32)
 const selected = ref('medium')
-const copied = ref(false)
 
 const size = computed(() => {
   const w = Number(width.value)
@@ -33,12 +32,6 @@ const code = computed(() => {
   const option = options.value.find((o) => o.key === selected.value)
   return option ? `view.wantsLayer = YES;\nview.layer.cornerRadius = ${option.radius};` : ''
 })
-
-async function copy() {
-  await navigator.clipboard.writeText(code.value)
-  copied.value = true
-  setTimeout(() => (copied.value = false), 1500)
-}
 </script>
 
 <template>
@@ -59,12 +52,7 @@ async function copy() {
           <span class="value">{{ o.radius }}</span>
         </label>
       </fieldset>
-      <div class="result">
-        <pre><code>{{ code }}</code></pre>
-        <button type="button" class="copy" :aria-label="copied ? 'Copié' : 'Copier le code'" @click="copy">
-          <AppIcon :name="copied ? 'check' : 'copy'" :size="14" />
-        </button>
-      </div>
+      <ToolCode :code="code" />
     </template>
     <p v-else :id="`${id}-error`" class="error">Il faut une largeur et une hauteur supérieures à 0.</p>
   </div>
@@ -177,52 +165,6 @@ async function copy() {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.result {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 8px 8px 16px;
-}
-
-.radius pre {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 4px 0;
-  overflow-x: auto;
-  background: none;
-  box-shadow: none;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 22px;
-  color: var(--text-strong);
-}
-
-.radius pre code {
-  padding: 0;
-  background: none;
-  box-shadow: none;
-  font: inherit;
-}
-
-.copy {
-  display: inline-grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text-faint);
-  cursor: pointer;
-}
-
-.copy:hover {
-  background: var(--bg-hover);
-  color: var(--text-strong);
 }
 
 .error {

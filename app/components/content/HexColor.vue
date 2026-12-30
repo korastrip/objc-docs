@@ -1,31 +1,24 @@
 <script setup lang="ts">
 const id = useId()
-const hex = ref('#39C5BB')
-const copied = ref(false)
+const hex = ref('#2E7D32')
 
-const digits = computed(() => {
-  const raw = hex.value.trim().replace(/^(#|0x)/i, '')
-  if (!/^([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(raw)) return null
-  return raw.length === 3 ? [...raw].map((c) => c + c).join('') : raw
-})
+const digits = computed(() => hexDigits(hex.value))
 
 const code = computed(() => {
   if (!digits.value) return ''
-  const [r, g, b, a = 1] = digits.value.match(/../g)!.map((pair) => Math.round((parseInt(pair, 16) / 255) * 1000) / 1000)
-  const alpha = digits.value.length === 8 ? a : 1
-  return [`[NSColor colorWithSRGBRed:${r}`, `${'green'.padStart(25)}:${g}`, `${'blue'.padStart(25)}:${b}`, `${'alpha'.padStart(25)}:${alpha}];`].join('\n')
+  const { red, green, blue, alpha } = colorComponents(digits.value)
+  return objcMessage('[NSColor color', [
+    ['WithSRGBRed', `${red}`],
+    ['green', `${green}`],
+    ['blue', `${blue}`],
+    ['alpha', `${alpha}`],
+  ])
 })
 
 const picker = computed({
   get: () => `#${(digits.value ?? '000000').slice(0, 6).toLowerCase()}`,
   set: (value: string) => (hex.value = value.toUpperCase() + (digits.value?.slice(6).toUpperCase() ?? '')),
 })
-
-async function copy() {
-  await navigator.clipboard.writeText(code.value)
-  copied.value = true
-  setTimeout(() => (copied.value = false), 1500)
-}
 </script>
 
 <template>
@@ -44,13 +37,8 @@ async function copy() {
         :aria-describedby="digits ? undefined : `${id}-error`"
       />
     </div>
-    <div v-if="digits" class="result">
-      <pre><code>{{ code }}</code></pre>
-      <button type="button" class="copy" :aria-label="copied ? 'Copié' : 'Copier le code'" @click="copy">
-        <AppIcon :name="copied ? 'check' : 'copy'" :size="14" />
-      </button>
-    </div>
-    <p v-else :id="`${id}-error`" class="error">Il faut 3, 6 ou 8 chiffres hexadécimaux, par exemple #39C5BB.</p>
+    <ToolCode v-if="digits" :code="code" />
+    <p v-else :id="`${id}-error`" class="error">Il faut 3, 6 ou 8 chiffres hexadécimaux, par exemple #2E7D32.</p>
   </div>
 </template>
 
@@ -112,52 +100,6 @@ label {
 
 .text[aria-invalid='true'] {
   border-color: var(--warning);
-}
-
-.result {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 8px 8px 16px;
-}
-
-.hexcolor pre {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 4px 0;
-  overflow-x: auto;
-  background: none;
-  box-shadow: none;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 22px;
-  color: var(--text-strong);
-}
-
-.hexcolor pre code {
-  padding: 0;
-  background: none;
-  box-shadow: none;
-  font: inherit;
-}
-
-.copy {
-  display: inline-grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text-faint);
-  cursor: pointer;
-}
-
-.copy:hover {
-  background: var(--bg-hover);
-  color: var(--text-strong);
 }
 
 .error {
