@@ -11,6 +11,7 @@ const input = ref<HTMLInputElement>()
 const list = ref<HTMLElement>()
 const loading = ref(false)
 let engine: ReturnType<typeof createSearch> | null = null
+let visits = new Map<string, number>()
 
 const suggestions = [
   { label: 'NSString', to: '/foundation/nsstring' },
@@ -33,6 +34,7 @@ async function ensureEngine() {
 
 watch(open, async (isOpen) => {
   if (isOpen) {
+    visits = readVisits()
     document.documentElement.style.overflow = 'hidden'
     await nextTick()
     input.value?.focus()
@@ -46,7 +48,7 @@ watch(open, async (isOpen) => {
 
 function update() {
   selected.value = 0
-  results.value = engine ? runSearch(engine, query.value, { limit: 14 }) : []
+  results.value = engine ? runSearch(engine, query.value, { limit: 14, visits }) : []
 }
 
 watch(query, update)

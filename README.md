@@ -81,6 +81,8 @@ Un outil est un composant de `app/components/content`, posé dans une page avec 
 
 `shared/search-core.mjs` est utilisé par le site (⌘K) et par le serveur MCP. La recherche est floue (fautes de frappe, accents, CamelCase découpé : « string » trouve `NSString`), avec un repli phonétique (« tablo » → tableau) et des synonymes français (« dico » → NSDictionary, « bdd » → sqlite3) définis dans `SYNONYMS`.
 
+Sur le site, une page souvent ouverte remonte un peu entre des résultats proches. Les visites sont comptées dans le navigateur (`localStorage`, clé `visits`) et perdent la moitié de leur poids en 14 jours. Le bonus est plafonné à 20 % et le nom exact d'une page reste premier. Le serveur MCP ne s'en sert pas.
+
 ## Serveur MCP
 
 ```bash

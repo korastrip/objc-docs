@@ -11,6 +11,8 @@ const { data: surround } = await useAsyncData(`surround-${path.value}`, () =>
   queryCollectionItemSurroundings('docs', path.value, { fields: ['description'] }),
 )
 
+onMounted(() => recordVisit(path.value))
+
 const { data: navigation } = await useDocsNavigation()
 const section = computed(() => sectionFromPath(path.value))
 

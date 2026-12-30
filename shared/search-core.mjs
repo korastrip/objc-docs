@@ -323,7 +323,25 @@ function synonymQuery(query) {
   return extra.join(' ')
 }
 
-export function runSearch(search, query, { limit = 12 } = {}) {
+const MAX_VISIT_BONUS = 0.2
+
+function visitBoost(count) {
+  return count > 0 ? 1 + Math.min(MAX_VISIT_BONUS, 0.05 * Math.log2(1 + count)) : 1
+}
+
+function rankByVisits(results, query, visits) {
+  const name = normalize(query)
+  const nameMatch = (r) => {
+    if (r.level !== 0) return 0
+    if (normalize(r.pageTitle) === name) return 2
+    return tokenize(r.pageTitle).some((t) => normalize(t) === name) ? 1 : 0
+  }
+  return results
+    .map((r) => ({ ...r, score: r.score * visitBoost(visits.get(r.path)), named: nameMatch(r) }))
+    .sort((a, b) => b.named - a.named || b.score - a.score)
+}
+
+export function runSearch(search, query, { limit = 12, visits } = {}) {
   const q = query.trim()
   if (!q) return []
   const scores = new Map()
@@ -342,8 +360,9 @@ export function runSearch(search, query, { limit = 12 } = {}) {
   const syn = synonymQuery(q)
   if (syn) add(search.search(syn, { fuzzy: false, prefix: false }), 0.7)
 
-  return [...scores.values()]
-    .sort((a, b) => b.score - a.score)
+  const ranked = [...scores.values()].sort((a, b) => b.score - a.score)
+
+  return (visits?.size ? rankByVisits(ranked, q, visits) : ranked)
     .slice(0, limit)
     .map((r) => ({
       id: r.id,
