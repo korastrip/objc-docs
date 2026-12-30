@@ -102,6 +102,7 @@ useSeoMeta({
   min-width: 0;
   max-width: 760px;
   margin: 0 auto;
+  overflow-wrap: break-word;
 }
 
 .crumbs {
@@ -160,6 +161,7 @@ useSeoMeta({
 }
 
 .pager-link {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
