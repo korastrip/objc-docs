@@ -64,7 +64,7 @@ const SYNONYMS = {
   filtre: ['nspredicate', 'filter'],
   filtrer: ['nspredicate', 'filteredarrayusingpredicate'],
   preferences: ['nsuserdefaults', 'reglages'],
-  reglages: ['nsuserdefaults'],
+  reglages: ['settings', 'nsuserdefaults'],
   parametres: ['reglages'],
   settings: ['reglages'],
   onglet: ['nstabviewcontroller', 'nstabview', 'uitabbarcontroller'],
@@ -85,6 +85,16 @@ const SYNONYMS = {
   deposer: ['nsdraggingsession', 'uidraginteraction'],
   glisser: ['nsdraggingsession', 'uidraginteraction'],
   imprimer: ['nsprintoperation'],
+  mock: ['nsurlprotocol'],
+  stub: ['nsurlprotocol'],
+  simuler: ['nsurlprotocol'],
+  icloud: ['nsubiquitouskeyvaluestore', 'nsfilecoordinator'],
+  orthographe: ['nsspellchecker'],
+  correcteur: ['nsspellchecker'],
+  voix: ['avspeechsynthesizer'],
+  parler: ['avspeechsynthesizer'],
+  puces: ['nstextlist'],
+  imprimante: ['nsprintpanel', 'uiprintinteractioncontroller'],
   partager: ['nssharingservicepicker', 'uiactivityviewcontroller'],
   arbre: ['nsoutlineview'],
   souris: ['nsevent', 'nstrackingarea', 'nscursor'],
@@ -403,7 +413,7 @@ export function runSearch(search, query, { limit = 12, visits } = {}) {
     }
   }
   add(search.search(q), 1)
-  const syn = synonymQuery(q)
+  const syn = asksForC(q) ? '' : synonymQuery(q)
   if (syn) add(search.search(syn, { fuzzy: false, prefix: false }), 0.7)
 
   const name = normalize(q)
