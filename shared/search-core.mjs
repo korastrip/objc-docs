@@ -5,9 +5,12 @@ export const SECTIONS = {
   langage: 'Langage',
   foundation: 'Foundation',
   appkit: 'AppKit',
+  iobluetooth: 'IOBluetooth',
   uikit: 'UIKit',
   c: 'Bibliothèques C',
+  'langage-c': 'Langage C',
   outils: 'Outils',
+  frameworks: 'Autres frameworks',
 }
 
 const STOP_WORDS = new Set([
@@ -96,6 +99,22 @@ const SYNONYMS = {
   defiler: ['nsscrollview', 'scroll'],
   contrainte: ['nslayoutconstraint'],
   contraintes: ['nslayoutconstraint'],
+  curseur: ['nsslider', 'uislider'],
+  interrupteur: ['nsswitch', 'uiswitch'],
+  progression: ['nsprogressindicator'],
+  chargement: ['nsprogressindicator'],
+  navigation: ['uinavigationcontroller'],
+  dispatch: ['gcd'],
+  bluetooth: ['iobluetooth', 'corebluetooth'],
+  ble: ['corebluetooth'],
+  rappel: ['usernotifications'],
+  trousseau: ['keychain'],
+  navigateur: ['wkwebview', 'webkit'],
+  animer: ['caanimation'],
+  animation: ['caanimation'],
+  ombre: ['calayer'],
+  son: ['avfoundation'],
+  video: ['avfoundation'],
 }
 
 const PHONETIC_SYNONYMS = {}

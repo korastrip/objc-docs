@@ -80,11 +80,11 @@ server.registerTool(
   {
     title: 'Chercher dans la doc Objective-C',
     description:
-      'Recherche floue dans la documentation Objective-C (en français) : langage, Foundation, AppKit, IOBluetooth, UIKit, bibliothèques C (sqlite3). Tolère les fautes de frappe, les accents manquants et les synonymes (« tableau » → NSArray, « chaîne » → NSString, « bdd » → sqlite3). Renvoie les sections les plus pertinentes avec leur chemin ; utilise ensuite read_page pour lire la page entière.',
+      'Recherche floue dans la documentation Objective-C (en français) : langage, Foundation, AppKit, IOBluetooth, UIKit, bibliothèques C (sqlite3), langage C, autres frameworks Apple. Tolère les fautes de frappe, les accents manquants et les synonymes (« tableau » → NSArray, « chaîne » → NSString, « bdd » → sqlite3). Renvoie les sections les plus pertinentes avec leur chemin ; utilise ensuite read_page pour lire la page entière.',
     inputSchema: {
       query: z.string().min(1).describe('Ce qu’on cherche : nom de classe, de méthode, ou question courte. Ex. « stringWithFormat », « supprimer objet tableau », « protocol optionnel ».'),
       limit: z.number().int().min(1).max(30).optional().describe('Nombre de résultats (défaut 8).'),
-      section: z.string().optional().describe('Limiter à une section : langage, foundation, appkit, iobluetooth, uikit, c.'),
+      section: z.string().optional().describe('Limiter à une section : langage, foundation, appkit, iobluetooth, uikit, c, langage-c, outils, frameworks.'),
     },
   },
   async ({ query, limit, section }) => ({
@@ -116,9 +116,9 @@ server.registerTool(
   'list_pages',
   {
     title: 'Lister les pages de la doc',
-    description: 'Liste les pages de la doc Objective-C avec leur chemin et leur description, éventuellement pour une seule section (langage, foundation, appkit, iobluetooth, uikit, c).',
+    description: 'Liste les pages de la doc Objective-C avec leur chemin et leur description, éventuellement pour une seule section (langage, foundation, appkit, iobluetooth, uikit, c, langage-c, outils, frameworks).',
     inputSchema: {
-      section: z.string().optional().describe('langage, foundation, appkit, iobluetooth, uikit ou c. Vide = tout.'),
+      section: z.string().optional().describe('langage, foundation, appkit, iobluetooth, uikit, c, langage-c, outils ou frameworks. Vide = tout.'),
     },
   },
   async ({ section }) => {

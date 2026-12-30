@@ -20,6 +20,7 @@ pnpm generate     # site statique dans .output/public
 | `content/6.c` | Bibliothèques C (sqlite3) |
 | `content/7.langage-c` | Langage C (fopen) |
 | `content/8.outils` | Outils interactifs (couleur, arrondi, bouton…) |
+| `content/9.frameworks` | CoreBluetooth, notifications, trousseau, son, web… |
 
 Le préfixe numérique (`03.nsstring.md`) fixe l'ordre dans la sidebar et disparaît de l'URL (`/foundation/nsstring`).
 
@@ -75,7 +76,7 @@ Les exemples ont un cadre et un bouton de copie. Les déclarations et les formes
 
 ### Outils interactifs
 
-Un outil est un composant de `app/components/content`, posé dans une page avec `::hex-color` puis `::`. Il a sa page dans `content/8.outils` et apparaît aussi dans la page de la classe concernée.
+Un outil est un composant de `app/components/content` (ses réglages dans `ToolPanel`, son code généré dans `app/utils`), posé dans une page avec `::hex-color` puis `::`. Il a sa page dans `content/8.outils` et apparaît aussi dans la page de la classe concernée.
 
 ## Recherche
 

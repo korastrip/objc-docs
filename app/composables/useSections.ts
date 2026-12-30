@@ -13,7 +13,8 @@ export const DOC_SECTIONS: DocSection[] = [
   { key: 'uikit', title: 'UIKit', description: 'Applications iOS', path: '/uikit' },
   { key: 'c', title: 'Bibliothèques C', description: 'sqlite3 et autres libs C', path: '/c' },
   { key: 'langage-c', title: 'Langage C', description: 'fopen et la bibliothèque standard', path: '/langage-c' },
-  { key: 'outils', title: 'Outils', description: 'Couleur hexadécimale, calcul d’arrondi', path: '/outils' },
+  { key: 'outils', title: 'Outils', description: 'Boutons, stack view, dates, couleurs à régler et copier', path: '/outils' },
+  { key: 'frameworks', title: 'Autres frameworks', description: 'Notifications, son et vidéo, web, trousseau, animations', path: '/frameworks' },
 ]
 
 export function sectionFromPath(path: string) {
