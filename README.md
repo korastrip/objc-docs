@@ -22,7 +22,7 @@ pnpm generate     # site statique dans .output/public
 | `content/8.outils` | Outils interactifs (couleur, arrondi, bouton…) |
 | `content/9.frameworks` | CoreBluetooth, notifications, trousseau, son, web… |
 
-Le préfixe numérique (`03.nsstring.md`) fixe l'ordre dans la sidebar et disparaît de l'URL (`/foundation/nsstring`).
+Le préfixe numérique (`03.nsstring.md`) fixe l'ordre dans la sidebar et disparaît de l'URL (`/foundation/nsstring`). Foundation, AppKit, UIKit et Autres frameworks sont rangés par thème dans `shared/nav-groups.mjs` : une nouvelle page s'ajoute dans un groupe, sinon elle s'affiche en bas de sa section.
 
 ## Écrire une page
 

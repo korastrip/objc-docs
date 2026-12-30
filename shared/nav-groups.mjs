@@ -13,7 +13,7 @@ export const NAV_GROUPS = {
   appkit: [
     ['Application', ['nsapplication', 'nsrunningapplication', 'nsworkspace', 'nsdocktile', 'nsdocument']],
     ['Fenêtres et réglages', ['nswindow', 'nswindowcontroller', 'nswindowtabgroup', 'nstitlebaraccessoryviewcontroller', 'fenetre-de-reglages', 'nspanel', 'nsalert', 'nspopover', 'nsopenpanel', 'nssavepanel', 'nsscreen']],
-    ['Écrans et onglets', ['nsviewcontroller', 'nsnib', 'nsarraycontroller', 'nssplitviewcontroller', 'nssplitview', 'nstabviewcontroller', 'nstabview']],
+    ['Écrans et onglets', ['nsviewcontroller', 'nssplitviewcontroller', 'nssplitview', 'nstabviewcontroller', 'nstabview', 'nsnib', 'nsarraycontroller']],
     ['Mise en page', ['nsview', 'nsstackview', 'nsgridview', 'nslayoutconstraint', 'nslayoutguide', 'nsscrollview', 'nsbox', 'nsvisualeffectview', 'nsglasseffectview']],
     ['Menus et barres', ['nsmenu', 'nsmenuitem', 'nsstatusitem', 'nstoolbar', 'nstoolbaritem']],
     ['Boutons et choix', ['nsbutton', 'nscombobutton', 'nssegmentedcontrol', 'nsswitch', 'nspopupbutton', 'nscombobox', 'nsslider', 'nsstepper', 'nsdatepicker', 'nscolorwell', 'nslevelindicator', 'nsprogressindicator', 'nspathcontrol', 'nscontrol']],
