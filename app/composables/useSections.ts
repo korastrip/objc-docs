@@ -1,3 +1,5 @@
+import { groupNavigation } from '#shared/nav-groups.mjs'
+
 export interface DocSection {
   key: string
   title: string
@@ -23,5 +25,5 @@ export function sectionFromPath(path: string) {
 }
 
 export function useDocsNavigation() {
-  return useAsyncData('navigation', () => queryCollectionNavigation('docs'), { default: () => [] })
+  return useAsyncData('navigation', async () => groupNavigation(await queryCollectionNavigation('docs')), { default: () => [] })
 }

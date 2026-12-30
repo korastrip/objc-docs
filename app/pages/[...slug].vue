@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { flattenNavigation } from '#shared/nav-groups.mjs'
+
 const route = useRoute()
 const path = computed(() => route.path.replace(/\/$/, '') || '/')
 
@@ -7,13 +9,14 @@ if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page introuvable', fatal: true })
 }
 
-const { data: surround } = await useAsyncData(`surround-${path.value}`, () =>
-  queryCollectionItemSurroundings('docs', path.value, { fields: ['description'] }),
-)
-
 onMounted(() => recordVisit(path.value))
 
 const { data: navigation } = await useDocsNavigation()
+const surround = computed(() => {
+  const pages = flattenNavigation(navigation.value ?? [])
+  const i = pages.findIndex((p) => p.path === path.value)
+  return i < 0 ? [] : [pages[i - 1], pages[i + 1]]
+})
 const section = computed(() => sectionFromPath(path.value))
 
 const crumbs = computed(() => {

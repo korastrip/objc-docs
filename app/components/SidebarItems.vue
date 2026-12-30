@@ -9,6 +9,10 @@ function isGroup(item: ContentNavigationItem) {
   return !!item.children?.length
 }
 
+function isClosed(item: ContentNavigationItem) {
+  return closed.value[item.path] ?? !!item.collapsed
+}
+
 function containsActive(item: ContentNavigationItem): boolean {
   return route.path === item.path || !!item.children?.some(containsActive)
 }
@@ -51,11 +55,11 @@ function label(item: ContentNavigationItem) {
   <ul ref="listEl" class="list" :class="{ nested }">
     <li v-for="item in items" :key="item.path + (isGroup(item) ? '-g' : '')">
       <template v-if="isGroup(item)">
-        <button class="group" :aria-expanded="!closed[item.path]" @click="closed[item.path] = !closed[item.path]">
+        <button class="group" :aria-expanded="!isClosed(item)" @click="closed[item.path] = !isClosed(item)">
           <span>{{ item.title }}</span>
           <AppIcon name="chevron-down" :size="14" class="chevron" />
         </button>
-        <div class="collapse" :class="{ closed: closed[item.path] }" :inert="closed[item.path] || undefined">
+        <div class="collapse" :class="{ closed: isClosed(item) }" :inert="isClosed(item) || undefined">
           <div class="collapse-inner">
             <SidebarItems :items="item.children!" :section-path="sectionPath" nested />
           </div>
