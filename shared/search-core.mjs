@@ -359,13 +359,10 @@ function visitBoost(count) {
 
 function rankByVisits(results, query, visits) {
   const name = normalize(query)
-  const nameMatch = (r) => {
-    if (r.level !== 0) return 0
-    if (normalize(r.pageTitle) === name) return 2
-    return tokenize(r.pageTitle).some((t) => normalize(t) === name) ? 1 : 0
-  }
+  const isNamed = (r, rank) =>
+    rank === 0 && r.level === 0 && tokenize(r.pageTitle).some((t) => normalize(t) === name)
   return results
-    .map((r) => ({ ...r, score: r.score * visitBoost(visits.get(r.path)), named: nameMatch(r) }))
+    .map((r, rank) => ({ ...r, score: r.score * visitBoost(visits.get(r.path)), named: isNamed(r, rank) }))
     .sort((a, b) => b.named - a.named || b.score - a.score)
 }
 
