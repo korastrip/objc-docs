@@ -97,7 +97,7 @@ server.registerTool(
   {
     title: 'Lire une page de la doc',
     description:
-      'Renvoie une page entière de la doc Objective-C en Markdown : signatures exactes, paramètres (::param), valeur de retour (::returns), exemples compilables. Accepte un chemin (« /foundation/nsstring »), un nom (« nsstring », « protocols ») ou une URL de la doc.',
+      'Renvoie une page entière de la doc Objective-C en Markdown : signatures exactes (blocs « decl »), formes générales à adapter (« forme »), code à éviter (« faux »), paramètres (::param), valeur de retour (::returns). Les blocs de code sans mot après la langue sont des exemples compilables. Accepte un chemin (« /foundation/nsstring »), un nom (« nsstring », « protocols ») ou une URL de la doc.',
     inputSchema: {
       path: z.string().min(1).describe('Chemin, nom de page ou URL. Ex. « /foundation/nsstring », « nsarray », « /c/sqlite3/fonctions ».'),
     },

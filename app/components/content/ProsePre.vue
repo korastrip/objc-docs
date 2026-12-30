@@ -10,9 +10,6 @@ const props = defineProps<{
 }>()
 
 const names: Record<string, string> = {
-  objc: 'Objective-C',
-  'objective-c': 'Objective-C',
-  c: 'C',
   bash: 'Terminal',
   sh: 'Terminal',
   sql: 'SQL',
@@ -21,7 +18,20 @@ const names: Record<string, string> = {
   yaml: 'YAML',
 }
 
-const label = computed(() => props.filename || (props.language ? names[props.language] ?? props.language : ''))
+const kinds: Record<string, string> = {
+  decl: 'Déclaration',
+  forme: 'Forme générale',
+  faux: 'À ne pas faire',
+}
+
+const kind = computed(() => (props.meta ?? '').split(/\s+/).find((word) => word in kinds) ?? 'exemple')
+const readOnly = computed(() => kind.value === 'decl' || kind.value === 'forme')
+const label = computed(() => {
+  if (kind.value !== 'exemple') return kinds[kind.value]
+  if (props.language === 'text') return 'Résultat'
+  if (props.language === 'objc' || props.language === 'c') return 'Exemple'
+  return props.language ? names[props.language] ?? props.language : ''
+})
 const copied = ref(false)
 const wrapped = ref(false)
 const overflows = ref(false)
@@ -47,11 +57,18 @@ async function copy() {
 </script>
 
 <template>
-  <div class="codeblock" :class="{ 'has-file': !!filename }">
+  <div v-if="readOnly" class="reading">
+    <p class="reading-label">
+      {{ label }}
+      <span v-if="filename" class="file">{{ filename }}</span>
+    </p>
+    <pre ref="preEl" class="wrapped" :class="props.class" :style="props.style"><slot /></pre>
+  </div>
+  <div v-else class="codeblock">
     <div class="bar">
-      <span class="file">
-        <AppIcon v-if="filename" name="file" :size="13" />
+      <span class="label">
         {{ label }}
+        <span v-if="filename" class="file"><AppIcon name="file" :size="13" />{{ filename }}</span>
       </span>
       <span class="tools">
         <button
@@ -64,7 +81,7 @@ async function copy() {
         >
           <AppIcon name="wrap" :size="14" />
         </button>
-        <button class="tool" :aria-label="copied ? 'Copié' : 'Copier le code'" :title="copied ? 'Copié' : 'Copier le code'" @click="copy">
+        <button v-if="kind !== 'faux'" class="tool" :aria-label="copied ? 'Copié' : 'Copier le code'" :title="copied ? 'Copié' : 'Copier le code'" @click="copy">
           <AppIcon :name="copied ? 'check' : 'copy'" :size="14" />
         </button>
       </span>
@@ -93,13 +110,43 @@ async function copy() {
   background: var(--bg-subtle);
 }
 
+.label,
+.reading-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
 .file {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 400;
   color: var(--text-muted);
+}
+
+.prose .reading {
+  margin: 0 0 24px;
+  padding-left: 16px;
+  border-left: 2px solid var(--border-strong);
+}
+
+.prose .reading .reading-label {
+  margin: 0;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--text-muted);
+}
+
+.prose .reading pre {
+  padding: 4px 0 0;
 }
 
 .tools {

@@ -19,6 +19,7 @@ pnpm generate     # site statique dans .output/public
 | `content/5.uikit` | Apps iOS |
 | `content/6.c` | Bibliothèques C (sqlite3) |
 | `content/7.langage-c` | Langage C (fopen) |
+| `content/8.outils` | Outils interactifs (couleur, arrondi, bouton…) |
 
 Le préfixe numérique (`03.nsstring.md`) fixe l'ordre dans la sidebar et disparaît de l'URL (`/foundation/nsstring`).
 
@@ -33,7 +34,7 @@ keywords: ["chaîne", "chaine", "texte", "string"]
 
 ### `length`
 
-```objc
+```objc decl
 @property (readonly) NSUInteger length;
 ```
 
@@ -45,12 +46,36 @@ Description du paramètre.
 Ce que contient la valeur renvoyée.
 ::
 
+```objc
+NSUInteger n = [@"salut" length]; // 5
+```
+
 ::callout{type="warning"}
 `info`, `warning` ou `tip`.
 ::
 ~~~
 
 `keywords` alimente la recherche : mets-y les mots qu'on taperait pour trouver la page.
+
+### Exemple ou déclaration
+
+Un mot après la langue dit au lecteur quoi faire du bloc. Sans mot, c'est un exemple.
+
+| Bloc | Affiché comme | Pour |
+| --- | --- | --- |
+| ` ```objc ` | Exemple | du code à écrire dans son projet |
+| ` ```objc decl ` | Déclaration | une signature d'Apple ou du C, à lire |
+| ` ```objc forme ` | Forme générale | un modèle avec des noms à remplacer |
+| ` ```objc faux ` | À ne pas faire | du code qui ne compile pas, plante ou se trompe |
+| ` ```text ` | Résultat | ce que le programme affiche |
+
+Avec un nom de fichier, le mot vient après : ` ```objc [Book.h] forme `. Une `@property` ou une méthode que le lecteur déclare dans **sa** classe est un exemple, pas une déclaration. Une signature et son utilisation vont dans deux blocs séparés.
+
+Les exemples ont un cadre et un bouton de copie. Les déclarations et les formes générales n'en ont pas.
+
+### Outils interactifs
+
+Un outil est un composant de `app/components/content`, posé dans une page avec `::hex-color` puis `::`. Il a sa page dans `content/8.outils` et apparaît aussi dans la page de la classe concernée.
 
 ## Recherche
 
