@@ -1,14 +1,14 @@
 export const NAV_GROUPS = {
   foundation: [
-    ['Bases', ['nsobject', 'nslog', 'nserror', 'nsexception', 'nsnull', 'nsuuid', 'autoreleasepool']],
+    ['Bases', ['nsobject', 'nslog', 'nserror', 'nsexception', 'nsassert', 'nsnull', 'nsuuid', 'autoreleasepool']],
     ['Texte', ['nsstring', 'nsmutablestring', 'nscharacterset', 'nsregularexpression', 'nsdatadetector', 'nsscanner', 'nslocale', 'nslistformatter', 'nsformatter']],
     ['Nombres et mesures', ['nsnumber', 'nsdecimalnumber', 'nsnumberformatter', 'nsrange', 'nsvalue', 'nsmeasurement', 'nsbytecountformatter']],
     ['Collections', ['nsarray', 'nsmutablearray', 'nsdictionary', 'nsmutabledictionary', 'nsset', 'nsorderedset', 'nscountedset', 'nsindexset', 'nsindexpath', 'nsenumerator', 'nssortdescriptor', 'nspredicate', 'nscompoundpredicate', 'nsorderedcollectiondifference', 'nscache', 'nsmaptable', 'nspointerarray']],
     ['Dates', ['nsdate', 'nsdateformatter', 'nscalendar', 'nsdatecomponents', 'nstimezone', 'nsdatecomponentsformatter', 'nsrelativedatetimeformatter', 'nsiso8601dateformatter', 'nsdateinterval']],
-    ['Fichiers et données', ['fichiers', 'nsfilemanager', 'nsdirectoryenumerator', 'nsfilecoordinator', 'nsfilehandle', 'nsdata', 'nsmutabledata', 'nsuserdefaults', 'property-lists', 'nsjsonserialization', 'nskeyedarchiver', 'nsxmlparser', 'nsbundle']],
-    ['Réseau', ['nsurl', 'nsurlcomponents', 'nsurlsession', 'nsurlrequest', 'nsurlresponse', 'nsurlsessionconfiguration']],
+    ['Fichiers et données', ['fichiers', 'nsfilemanager', 'nsdirectoryenumerator', 'nsfilecoordinator', 'nsfilehandle', 'nsstream', 'nsmetadataquery', 'nsdata', 'nsmutabledata', 'nsuserdefaults', 'property-lists', 'nsjsonserialization', 'nskeyedarchiver', 'nsxmlparser', 'nsbundle']],
+    ['Réseau', ['nsurl', 'nsurlcomponents', 'nsurlsession', 'nsurlrequest', 'nsurlresponse', 'nsurlsessionconfiguration', 'nsurlcache', 'nsurlauthenticationchallenge', 'nsurlsessionwebsockettask']],
     ['Threads et temps', ['gcd', 'nsoperationqueue', 'nsthread', 'nslock', 'nstimer', 'nsrunloop', 'nsprogress']],
-    ['Système et messages', ['nsnotification', 'nsprocessinfo', 'nstask', 'nspipe', 'nsapplescript', 'nsundomanager', 'nsuseractivity', 'nsinvocation', 'nsvaluetransformer', 'nsxpcconnection']],
+    ['Système et messages', ['nsnotification', 'nsdistributednotificationcenter', 'nsprocessinfo', 'nstask', 'nspipe', 'nsapplescript', 'nsundomanager', 'nsuseractivity', 'nsitemprovider', 'nsinvocation', 'nsvaluetransformer', 'nsxpcconnection']],
   ],
   appkit: [
     ['Application', ['nsapplication', 'nsrunningapplication', 'nsworkspace', 'nsdocktile', 'nsdocument']],
