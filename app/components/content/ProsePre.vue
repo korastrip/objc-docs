@@ -16,6 +16,7 @@ const names: Record<string, string> = {
   xml: 'XML',
   json: 'JSON',
   yaml: 'YAML',
+  makefile: 'Makefile',
 }
 
 const kinds: Record<string, string> = {

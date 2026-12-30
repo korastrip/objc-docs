@@ -12,7 +12,7 @@ export const DOC_SECTIONS: DocSection[] = [
   { key: 'iobluetooth', title: 'IOBluetooth', description: 'Bluetooth classique sur Mac', path: '/iobluetooth' },
   { key: 'uikit', title: 'UIKit', description: 'Applications iOS', path: '/uikit' },
   { key: 'c', title: 'Bibliothèques C', description: 'sqlite3 et autres libs C', path: '/c' },
-  { key: 'langage-c', title: 'Langage C', description: 'fopen et la bibliothèque standard', path: '/langage-c' },
+  { key: 'langage-c', title: 'Langage C', description: 'Pointeurs, chaînes, malloc, printf, fichiers', path: '/langage-c' },
   { key: 'outils', title: 'Outils', description: 'Boutons, stack view, dates, couleurs à régler et copier', path: '/outils' },
   { key: 'frameworks', title: 'Autres frameworks', description: 'Notifications, son et vidéo, web, trousseau, animations', path: '/frameworks' },
 ]

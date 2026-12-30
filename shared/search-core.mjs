@@ -21,15 +21,15 @@ const STOP_WORDS = new Set([
 ])
 
 const SYNONYMS = {
-  tableau: ['nsarray', 'array'],
+  tableau: ['nsarray', 'array', 'tableaux'],
   tableaux: ['nsarray', 'array'],
   liste: ['nsarray', 'uitableview'],
   dictionnaire: ['nsdictionary', 'dictionary'],
   dico: ['nsdictionary', 'dictionary'],
-  chaine: ['nsstring', 'string'],
+  chaine: ['nsstring', 'string', 'chaines'],
   chaines: ['nsstring', 'string'],
   texte: ['nsstring', 'string'],
-  nombre: ['nsnumber', 'number'],
+  nombre: ['nsnumber', 'number', 'types'],
   entier: ['nsnumber', 'nsinteger', 'int'],
   afficher: ['nslog'],
   print: ['nslog'],
@@ -55,11 +55,11 @@ const SYNONYMS = {
   protocole: ['protocols', 'protocol'],
   closure: ['blocks', 'block'],
   lambda: ['blocks', 'block'],
-  callback: ['blocks', 'block'],
+  callback: ['blocks', 'block', 'fonctions'],
   heritage: ['classe', 'nsobject', 'super'],
   observer: ['kvo'],
   observateur: ['kvo'],
-  memoire: ['arc', 'memoire', 'retain'],
+  memoire: ['arc', 'memoire', 'retain', 'malloc'],
   boucle: ['boucles', 'for'],
   filtre: ['nspredicate', 'filter'],
   filtrer: ['nspredicate', 'filteredarrayusingpredicate'],
@@ -342,6 +342,15 @@ function synonymQuery(query) {
   return extra.join(' ')
 }
 
+// « tableau en c » vise le langage C, « tableau » seul vise NSArray
+function asksForC(query) {
+  const words = query.toLowerCase().split(/\s+/)
+  return words.length > 1 && words.some((w, i) => w === 'c' && words[i - 1] !== 'objective')
+}
+
+const C_BONUS = 1.6
+const EXACT_TITLE_BONUS = 1.5
+
 const MAX_VISIT_BONUS = 0.2
 
 function visitBoost(count) {
@@ -378,6 +387,14 @@ export function runSearch(search, query, { limit = 12, visits } = {}) {
   add(search.search(q), 1)
   const syn = synonymQuery(q)
   if (syn) add(search.search(syn, { fuzzy: false, prefix: false }), 0.7)
+
+  const name = normalize(q)
+  for (const r of scores.values()) {
+    if (r.level === 0 && normalize(r.pageTitle) === name) r.score *= EXACT_TITLE_BONUS
+  }
+  if (asksForC(q)) {
+    for (const r of scores.values()) if (/^\/langage-c(\/|$)/.test(r.path)) r.score *= C_BONUS
+  }
 
   const ranked = [...scores.values()].sort((a, b) => b.score - a.score)
 

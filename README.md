@@ -18,7 +18,7 @@ pnpm generate     # site statique dans .output/public
 | `content/4.iobluetooth` | Bluetooth classique sur Mac |
 | `content/5.uikit` | Apps iOS |
 | `content/6.c` | Bibliothèques C (sqlite3) |
-| `content/7.langage-c` | Langage C (fopen) |
+| `content/7.langage-c` | Langage C (pointeurs, chaînes, malloc, printf, fichiers…) |
 | `content/8.outils` | Outils interactifs (couleur, arrondi, bouton…) |
 | `content/9.frameworks` | CoreBluetooth, notifications, trousseau, son, web… |
 

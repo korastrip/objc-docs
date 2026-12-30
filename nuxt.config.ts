@@ -29,7 +29,7 @@ export default defineNuxtConfig({
         toc: { depth: 3, searchDepth: 3 },
         highlight: {
           theme: { default: 'github-light', dark: 'github-dark' },
-          langs: ['objc', 'c', 'bash', 'sql', 'xml', 'json', 'yaml'],
+          langs: ['objc', 'c', 'bash', 'sql', 'xml', 'json', 'yaml', 'makefile'],
         },
       },
     },
