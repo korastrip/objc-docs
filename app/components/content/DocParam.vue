@@ -42,6 +42,7 @@ defineProps<{ name: string; type?: string; optional?: boolean }>()
 }
 
 .type {
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--text-muted);
